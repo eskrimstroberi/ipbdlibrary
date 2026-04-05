@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: docker-ipbd
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: tugas-ipbd
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend   
+    container_name: fastapi-backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
